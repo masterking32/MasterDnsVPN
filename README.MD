@@ -170,7 +170,18 @@ bash <(curl -Ls https://raw.githubusercontent.com/masterking32/MasterDnsVPN/main
 
 The script handles installation and configuration automatically. When it finishes, the server starts and the **encryption key** is shown in the terminal log and also written to `encrypt_key.txt` next to the executable. Keep this key safe.
 
-#### Step 1.2.2: Important Notes After Installation
+#### Step 1.2.2: Uninstalling the Linux Server (Script)
+
+The automatic installer also supports uninstalling the server. Run it from the original installation directory so it removes the files there:
+
+```bash
+cd /path/to/install/directory
+sudo bash <(curl -Ls https://raw.githubusercontent.com/masterking32/MasterDnsVPN/main/server_linux_install.sh) --uninstall
+```
+
+The uninstaller stops and removes the `masterdnsvpn` systemd service, removes kernel/limit tuning files, and cleans up the binaries and config files in the install directory. Port 53 firewall rules are left in place; remove them manually if they are no longer needed.
+
+#### Step 1.2.3: Important Notes After Installation
 
 - During installation, you will be asked for a domain. It must be the same delegated subdomain you configured in the `NS` record, for example `v.example.com`.
 - After creating DNS records, wait for propagation. This may take from a few minutes to several hours, and in some cases up to 48 hours depending on TTL and the DNS provider.
